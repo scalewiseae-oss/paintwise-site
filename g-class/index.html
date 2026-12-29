@@ -12,119 +12,276 @@
   @font-face { font-family:"Source Serif 4"; src:url(/fonts/source-serif-4-500.woff2) format("woff2"); font-weight:500; font-display:swap; }
   @font-face { font-family:"Source Serif 4"; src:url(/fonts/source-serif-4-500-italic.woff2) format("woff2"); font-weight:500; font-style:italic; font-display:swap; }
   @font-face { font-family:"Manrope"; src:url(/fonts/manrope.woff2) format("woff2"); font-weight:200 800; font-display:swap; }
-  :root { --ink:#fff; --line:#2b2823; --gold:#cbb58a; --bg:#0b0a09; --soft:#151311; --serif:"Source Serif 4",Georgia,serif; }
+  :root { --ink:#fff; --bg:#0b0a09; --line:#34302a; --gold:#cbb58a; --serif:"Source Serif 4",Georgia,serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; padding-bottom:calc(92px + env(safe-area-inset-bottom)); }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
-  header .wrap { display:flex; align-items:center; gap:10px; height:64px; }
-  header img { width:40px; height:29px; }
-  .logo { font-family:var(--serif); font-weight:500; font-size:23px; line-height:1; }
-  .tag { color:var(--gold); font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:14px; }
-  .hero { padding-top:16px; padding-bottom:44px; }
-  h1, h2, .price { font-family:var(--serif); font-weight:500; text-wrap:balance; }
-  h1 { font-size:clamp(28px,8.2vw,33px); line-height:1.16; letter-spacing:-0.01em; }
-  .hero p { font-size:17px; margin-top:16px; max-width:520px; }
-  .hero .photo { margin-top:26px; aspect-ratio:1; object-position:50% 40%; }
-  section { padding:44px 0; border-top:1px solid var(--line); }
-  h2 { font-size:28px; line-height:1.2; margin-bottom:12px; }
-  section p { max-width:620px; }
-  .photo { display:block; width:100%; height:auto; object-fit:cover; border-radius:8px; background:var(--soft); }
-  .photos { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
-  .photos .photo { aspect-ratio:1; }
-  figcaption { font-size:14px; line-height:1.4; margin-top:8px; }
-  .stats { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px; font-size:15px; line-height:1.4; }
-  .stats b { display:block; color:var(--gold); font-family:var(--serif); font-weight:500; font-size:38px; line-height:1.2; }
-  blockquote { margin-top:28px; padding-left:18px; border-left:2px solid var(--gold); font-family:var(--serif); font-weight:500; font-style:italic; font-size:21px; line-height:1.4; }
-  blockquote cite { display:block; font-family:Manrope,sans-serif; font-size:14px; font-style:normal; margin-top:6px; }
-  .offer { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:26px 20px; }
-  .price { font-size:46px; line-height:1.1; }
-  .price small { font-size:20px; }
-  ul { list-style:none; }
-  .main { margin-top:14px; }
-  .main li { padding:4px 0; }
-  .offer h3 { font-size:16px; font-weight:700; color:var(--gold); margin-top:22px; padding-bottom:10px; border-bottom:1px solid var(--line); }
-  .bonus li { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); line-height:1.4; }
-  .bonus li:last-child { border-bottom:0; padding-bottom:0; }
-  .bonus span { white-space:nowrap; font-variant-numeric:tabular-nums; }
-  footer { border-top:1px solid var(--line); padding:24px 0; font-size:13px; }
-  footer p + p { margin-top:8px; }
+  html { scroll-padding-top:24px; }
+  body { font:400 17px/1.6 Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); padding-bottom:calc(85px + env(safe-area-inset-bottom)); }
+  img { display:block; width:100%; height:auto; }
+  ul, ol { list-style:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  h1, h2, .big { font-family:var(--serif); font-weight:500; letter-spacing:-0.01em; text-wrap:balance; }
+  h2 { font-size:clamp(33px,8.6vw,54px); line-height:1.1; }
+  h3 { font-size:18px; font-weight:700; line-height:1.35; }
+  section p { max-width:560px; }
+  h2 + p { margin-top:18px; }
+  p + p { margin-top:14px; }
+  section { padding:68px 0; }
+  .label { color:var(--gold); font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; }
+
+  /* Hero: the car is the page */
+  .hero { position:relative; min-height:calc(100svh - 85px); display:flex; flex-direction:column; justify-content:space-between; padding:0; overflow:hidden; }
+  .hero > img { position:absolute; top:84px; left:0; height:100%; object-fit:cover; object-position:42% 100%; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(#0b0a09 0,rgba(11,10,9,.9) 34%,rgba(11,10,9,0) 50%,rgba(11,10,9,0) 68%,rgba(11,10,9,.92) 88%,#0b0a09); }
+  .hero .wrap { position:relative; z-index:1; width:100%; }
+  .brand { display:flex; align-items:center; gap:10px; padding:18px 0 22px; font:500 22px/1 var(--serif); }
+  .brand img { width:38px; }
+  .hero .label { margin-bottom:12px; }
+  h1 { font-size:clamp(28px,8vw,34px); line-height:1.13; }
+  .hero .foot { padding-top:290px; padding-bottom:22px; }
+  .facts { display:flex; justify-content:space-between; gap:14px; margin-top:16px; white-space:nowrap; font-size:14px; line-height:1.35; }
+  .facts b { display:block; color:var(--gold); font:500 25px/1.15 var(--serif); }
+
+  .split { display:grid; grid-template-columns:minmax(0,1fr); gap:34px; }
+  .bleed img { width:100vw; max-width:none; margin-left:-24px; }
+
+  .when { display:grid; gap:0; margin-top:34px; }
+  .when div { padding:22px 0; border-top:1px solid var(--line); }
+  .when h3 { color:var(--gold); margin-bottom:8px; }
+
+  .spots { display:grid; grid-auto-flow:column; grid-auto-columns:80%; gap:16px; margin:34px -24px 0; padding:0 24px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px; scrollbar-width:none; }
+  .spots::-webkit-scrollbar { display:none; }
+  .spots div { scroll-snap-align:start; }
+  .spots img { aspect-ratio:4/5; object-fit:cover; margin-bottom:16px; }
+  .spots p { margin-top:4px; }
+
+  .proof { display:grid; grid-template-columns:1fr 1fr; gap:28px 24px; margin-top:34px; line-height:1.4; }
+  .proof b { display:block; color:var(--gold); font:500 54px/1.05 var(--serif); }
+  blockquote { margin-top:36px; font:italic 500 27px/1.3 var(--serif); }
+  cite { display:block; margin-top:10px; font:400 15px/1.4 Manrope,sans-serif; }
+
+  .steps { counter-reset:s; margin-top:34px; }
+  .steps li { counter-increment:s; display:grid; grid-template-columns:44px 1fr; padding:20px 0; border-top:1px solid var(--line); }
+  .steps li::before { content:counter(s); color:var(--gold); font:500 28px/1 var(--serif); }
+  .steps p { margin-top:4px; }
+
+  .offer { background:var(--gold); color:#0b0a09; }
+  .offer .label { color:inherit; }
+  .big { font-size:clamp(64px,19vw,112px); line-height:1; margin:14px 0 18px; }
+  .big small { font-size:.36em; }
+  .core { font-weight:600; font-size:18px; }
+  .offer li { padding:4px 0; }
+  .free { margin-top:36px; }
+  .free h3 { font:500 26px/1.2 var(--serif); padding-bottom:16px; }
+  .free li { display:flex; justify-content:space-between; gap:18px; padding:13px 0; border-top:1px solid rgba(11,10,9,.28); line-height:1.4; }
+  .free li b { display:block; font-weight:700; }
+  .free s, .free i { white-space:nowrap; font-style:normal; font-variant-numeric:tabular-nums; }
+
+  .faq { margin-top:28px; }
+  details { border-top:1px solid var(--line); }
+  details:last-child { border-bottom:1px solid var(--line); }
+  summary { display:flex; justify-content:space-between; gap:20px; padding:19px 0; font-weight:700; line-height:1.4; cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--gold); font:400 26px/1 Manrope,sans-serif; }
+  details[open] summary::after { content:"\2013"; }
+  details p { padding:0 36px 22px 0; }
+  summary:focus-visible, .btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+
+  .close { position:relative; padding:0; }
+  .close > img { height:92vh; max-height:760px; object-fit:cover; object-position:50% 80%; }
+  .close::after { content:""; position:absolute; inset:0; background:linear-gradient(#0b0a09 0,rgba(11,10,9,.86) 34%,rgba(11,10,9,0) 60%,rgba(11,10,9,0) 86%,#0b0a09); }
+  .close .wrap { position:absolute; z-index:1; top:0; left:0; right:0; padding-top:52px; }
+
+  footer { padding:28px 0 34px; font-size:13px; }
   footer a { color:inherit; }
-  .bar { position:fixed; left:0; right:0; bottom:0; padding:14px 24px calc(14px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
-  .btn { display:flex; align-items:center; justify-content:center; gap:10px; max-width:440px; min-height:56px; margin:0 auto; padding:0 20px; border-radius:8px; background:var(--gold); color:#0b0a09; font-weight:700; font-size:17px; text-decoration:none; }
-  .btn:hover { background:#d9c69f; }
-  .btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .bar { position:fixed; z-index:5; left:0; right:0; bottom:0; padding:14px 24px calc(14px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; max-width:460px; min-height:56px; margin:0 auto; padding:0 12px; border-radius:6px; font-size:clamp(15px,4.4vw,17px); background:var(--gold); color:#0b0a09; font-weight:700; text-decoration:none; }
+  .btn:hover { background:#dccaa4; }
   .btn svg { width:22px; height:22px; flex:none; }
-  @media (min-width:800px) {
-    .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; padding-top:32px; padding-bottom:64px; }
-    .hero .photo { margin-top:0; aspect-ratio:6/7; }
-    h1 { font-size:44px; }
-    h2 { font-size:34px; }
-    .proof { display:grid; grid-template-columns:1fr 1.1fr; gap:56px; align-items:center; }
-    .photos { margin-top:0; }
-    .offer { padding:36px; max-width:680px; margin:0 auto; }
-    section { padding:64px 0; }
+
+  @media (min-width:860px) {
+    section { padding:100px 0; }
+    .hero { min-height:max(600px,calc(100svh - 85px)); justify-content:flex-start; }
+    .hero > img { top:0; left:auto; right:0; width:58%; object-position:50% 62%; }
+    .hero::after { background:linear-gradient(90deg,#0b0a09 42%,rgba(11,10,9,0) 66%),linear-gradient(rgba(11,10,9,.35),rgba(11,10,9,0) 30%,rgba(11,10,9,0) 80%,#0b0a09); }
+    .brand { padding-bottom:9vh; }
+    h1 { font-size:clamp(42px,4.5vw,56px); max-width:600px; line-height:1.08; }
+    .hero .foot { padding-top:24px; }
+    .hero .foot p { max-width:470px; font-size:19px; }
+    .facts { justify-content:flex-start; gap:44px; margin-top:34px; font-size:15px; }
+    .facts b { font-size:36px; }
+    .split { grid-template-columns:repeat(2,minmax(0,1fr)); gap:80px; align-items:center; }
+    .bleed img { width:100%; margin:0; max-height:720px; object-fit:cover; }
+    .when { grid-template-columns:1fr 1fr; gap:64px; margin-top:52px; }
+    .when p { font-size:19px; }
+    .spots { grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:52px 0 0; padding:0; }
+    .spots img { aspect-ratio:3/4; }
+    .proof b { font-size:84px; }
+    blockquote { font-size:34px; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:56px; }
+    .steps li { display:block; }
+    .steps li::before { display:block; font-size:44px; margin-bottom:22px; }
+    .offer .split { align-items:start; }
+    .free { margin-top:0; }
+    .qa { display:grid; grid-template-columns:1fr 1.5fr; gap:80px; }
+    .faq { margin-top:0; }
+    .close > img { height:680px; object-position:50% 62%; }
+    .close::after { background:linear-gradient(#0b0a09,rgba(11,10,9,.25) 45%,rgba(11,10,9,.1) 80%,#0b0a09),linear-gradient(90deg,rgba(11,10,9,.9) 30%,rgba(11,10,9,0) 70%); }
+    .close .wrap { padding-top:150px; }
+    .close h2 { max-width:600px; }
   }
 </style>
 </head>
 <body>
 
-<header><div class="wrap"><img src="/images/paintwise-badge-white.webp" width="88" height="64" alt=""><div class="logo">PaintWise</div></div></header>
-
 <main>
-  <div class="wrap hero">
-    <div>
-    <div class="tag">G-Class PPF in Dubai</div>
-    <h1>Your new G&#8209;Class goes from the dealer straight to the shop, and comes home protected</h1>
-    <p>A chauffeur picks it up. Full body PPF goes on in 3 days. You drive a premium loan car until yours is back.</p>
+  <section class="hero">
+    <img src="/images/g-class-hero.webp" width="720" height="1280" fetchpriority="high" alt="Grey Mercedes G-Class with full body gloss PPF, photographed in the shop">
+    <div class="wrap">
+      <div class="brand"><img src="/images/paintwise-badge-white.webp" width="88" height="64" alt="">PaintWise</div>
+      <div class="label">G-Class PPF in Dubai</div>
+      <h1>Your new G&#8209;Class goes from the dealer straight to the shop, and comes home protected</h1>
     </div>
-    <img class="photo" src="/images/g-class-ppf-finished-front.webp" width="720" height="840" fetchpriority="high" alt="Grey Mercedes G-Class with finished gloss PPF in the shop">
-  </div>
-
-  <section>
-    <div class="wrap proof">
-      <div>
-      <h2>A bad install only shows months later</h2>
-      <p>On day one, the quotes, photos and reviews all look fine. That's why the shop for your G&#8209;Class is checked in person before your car goes there.</p>
-      <div class="stats">
-        <div><b>4.9</b>Google rating of the shop</div>
-        <div><b>400+</b>customers, with a Bugatti and race cars among the jobs</div>
-      </div>
-      <blockquote>"Amazing quality and very good customer service."<cite>Tarek, Google review of the shop</cite></blockquote>
-      </div>
-      <div class="photos">
-        <figure><img class="photo" src="/images/g-class-ppf-film-going-on.webp" width="720" height="720" loading="lazy" alt="Gloved hand smoothing clear film onto a G-Class bonnet"><figcaption>Film going on the bonnet</figcaption></figure>
-        <figure><img class="photo" src="/images/g-class-ppf-finished-rear.webp" width="720" height="720" loading="lazy" alt="Rear side of the same G-Class with the film on"><figcaption>The same G&#8209;Class, finished</figcaption></figure>
+    <div class="wrap foot">
+      <p>Picked up by a chauffeur, done in 3 days, with a loan car while you wait.</p>
+      <div class="facts">
+        <div><b>4.9</b>shop on Google</div>
+        <div><b>10 years</b>warranty</div>
+        <div><b>3 days</b>full body</div>
       </div>
     </div>
   </section>
 
   <section>
+    <div class="wrap split">
+      <div>
+        <h2>The first stone chip can come on the drive home</h2>
+        <p>A G&#8209;Class meets the road with an upright nose and a flat bonnet. One stone off a truck on Sheikh Zayed Road is enough.</p>
+        <p>You can touch up a chip. You can&#8217;t get the factory paint back. With film on from day one, the film takes the hit.</p>
+      </div>
+      <div class="bleed"><img src="/images/g-class-front-gloss.webp" width="720" height="1070" loading="lazy" alt="Front corner of a G-Class with gloss PPF on the bonnet, wing and bumper"></div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
-      <div class="offer">
-        <div class="tag">Carefree VIP PPF</div>
-        <div class="price">12,999 <small>AED</small></div>
-        <ul class="main">
+      <h2>On collection day, a bad install looks just like a good one</h2>
+      <div class="when">
+        <div>
+          <h3>Day one</h3>
+          <p>The quote looked fine. The photos looked fine. The reviews looked fine. So does the car.</p>
+        </div>
+        <div>
+          <h3>A few months later</h3>
+          <p>An edge starts to lift. Dirt gets under it. By then you&#8217;ve paid, and you&#8217;re the one chasing the shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>A G&#8209;Class has more places to get it wrong</h2>
+      <p>Film can lift wherever it ends. On most cars that&#8217;s a few smooth panels. On yours it&#8217;s these.</p>
+      <div class="spots" tabindex="0" role="group" aria-label="Three places film can fail on a G-Class">
+        <div>
+          <img src="/images/g-class-film-indicator.webp" width="720" height="960" loading="lazy" alt="Installer working film around the indicator on top of a G-Class wing">
+          <h3>Indicators on top of the wings</h3>
+          <p>The film has to be worked around each one by hand.</p>
+        </div>
+        <div>
+          <img src="/images/g-class-door-hinges.webp" width="720" height="960" loading="lazy" alt="Outside door hinges and side trim on a G-Class with PPF">
+          <h3>Hinges on the outside</h3>
+          <p>Every door has metal sitting proud of the panel, plus a trim strip.</p>
+        </div>
+        <div>
+          <img src="/images/g-class-film-edge.webp" width="720" height="960" loading="lazy" alt="Installer pressing water out from under the film on a narrow G-Class body panel">
+          <h3>Narrow, square edges</h3>
+          <p>Water left under the film here is where trouble starts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>So the shop is checked before your car goes in</h2>
+        <p>You can&#8217;t judge an install from a quote. PaintWise looks at the shop&#8217;s work in person, then matches the shop to your car.</p>
+        <p>The one for your G&#8209;Class has done G&#8209;Classes before. The cars on this page are its work.</p>
+        <div class="proof">
+          <div><b>4.9</b>on Google</div>
+          <div><b>400+</b>customers, with a Bugatti and race cars among them</div>
+        </div>
+        <blockquote>&#8220;Amazing quality and very good customer service.&#8221;<cite>Tarek, Google review of the shop</cite></blockquote>
+      </div>
+      <div class="bleed"><img src="/images/g-class-film-bonnet.webp" width="720" height="720" loading="lazy" alt="Gloved hand smoothing clear film onto a G-Class bonnet"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>You send one message. The rest is handled.</h2>
+      <ol class="steps">
+        <li><div><h3>Send your delivery date</h3><p>Your own PPF advisor books the shop around it. Already have the car? Pick any day.</p></div></li>
+        <li><div><h3>A chauffeur collects it</h3><p>From the dealer or from home. You get a premium loan car.</p></div></li>
+        <li><div><h3>3 days in the shop</h3><p>Paint polished, full body film on, interior ceramic coated.</p></div></li>
+        <li><div><h3>Checked, then driven home</h3><p>It gets a handover inspection before it comes back to you.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="wrap split">
+      <div>
+        <div class="label">Carefree VIP PPF</div>
+        <div class="big">12,999 <small>AED</small></div>
+        <ul class="core">
           <li>Full body PPF, glossy</li>
           <li>10-year warranty</li>
-          <li>Ready in 3 days (2-day express: +1,999 AED)</li>
-        </ul>
-        <h3>Free with it, worth 4,900 AED</h3>
-        <ul class="bonus">
-          <li>Premium loan car <span>2,000 AED</span></li>
-          <li>Interior ceramic coating <span>1,000 AED</span></li>
-          <li>Paint polish <span>800 AED</span></li>
-          <li>Chauffeur pickup and drop&#8209;off <span>600 AED</span></li>
-          <li>Handover inspection <span>499 AED</span></li>
-          <li>Your own PPF advisor on WhatsApp <span>Included</span></li>
+          <li>Ready in 3 days</li>
+          <li>In a hurry? 2 days for +1,999 AED</li>
         </ul>
       </div>
+      <div class="free">
+        <h3>Free with it, worth 4,900&nbsp;AED</h3>
+        <ul>
+          <li><span><b>Premium loan car</b>You&#8217;re never without a car</span><i>2,000 AED</i></li>
+          <li><span><b>Interior ceramic coating</b>Spills wipe off more easily</span><i>1,000 AED</i></li>
+          <li><span><b>Paint polish</b>Clean paint before film goes on</span><i>800 AED</i></li>
+          <li><span><b>Chauffeur pickup and drop&#8209;off</b>No trips to the shop</span><i>600 AED</i></li>
+          <li><span><b>Handover inspection</b>Looked over before you get it back</span><i>499 AED</i></li>
+          <li><span><b>Your own PPF advisor</b>On WhatsApp, for anything, anytime</span><i>Included</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap qa">
+      <h2>Fair questions</h2>
+      <div class="faq">
+        <details><summary>What if something comes up later?</summary><p>Message your advisor. They stay on the shop until it&#8217;s sorted, so you&#8217;re not chasing anyone. The warranty itself is with the shop.</p></details>
+        <details><summary>How does PaintWise get paid?</summary><p>The shop pays a fee when you book. You don&#8217;t pay PaintWise anything.</p></details>
+        <details><summary>Which shop is it?</summary><p>A checked partner shop in Dubai. You get the name and address when you book, and you can visit before your car goes in.</p></details>
+        <details><summary>Why not just ceramic coating?</summary><p>Ceramic makes a car shinier and easier to wash. It&#8217;s too thin to stop a stone. PPF is a thick clear film, so it takes the hit.</p></details>
+        <details><summary>Will people see the film?</summary><p>Done well, it&#8217;s hard to spot. You see gloss. The finished cars on this page have it on.</p></details>
+        <details><summary>My G&#8209;Class isn&#8217;t brand new. Does this still work?</summary><p>Yes. The paint gets polished before the film goes on. Send a few photos on WhatsApp and you&#8217;ll hear what to expect.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <img src="/images/g-class-finished.webp" width="720" height="1280" loading="lazy" alt="Side of a finished grey G-Class with gloss PPF">
+    <div class="wrap">
+      <h2>Get it done right the first time</h2>
+      <p>The safest way is a shop someone has already checked for you. When do you get your G&#8209;Class?</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Partner shops pay PaintWise a fee when you book. PaintWise is independent and not linked to Mercedes&#8209;Benz.</p>
+    <p>PaintWise is independent and not linked to Mercedes&#8209;Benz. Shop logos have been removed from the photos.</p>
     <p>© 2026 PaintWise, a brand of Scalewise FZE LLC, Sharjah, UAE. <a href="/#privacy">Privacy</a></p>
   </div>
 </footer>
