@@ -44,15 +44,15 @@
   .split { display:grid; grid-template-columns:minmax(0,1fr); gap:34px; }
   .bleed img { width:100vw; max-width:none; margin-left:-24px; }
 
-  .when { display:grid; gap:0; margin-top:34px; }
-  .when div { padding:22px 0; border-top:1px solid var(--line); }
-  .when h3 { color:var(--gold); margin-bottom:8px; }
 
   .spots { display:grid; grid-auto-flow:column; grid-auto-columns:80%; gap:16px; margin:34px -24px 0; padding:0 24px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px; scrollbar-width:none; }
   .spots::-webkit-scrollbar { display:none; }
   .spots div { scroll-snap-align:start; }
   .spots img { aspect-ratio:4/5; object-fit:cover; margin-bottom:16px; }
   .spots p { margin-top:4px; }
+
+  section .next { margin-top:36px; max-width:640px; font:italic 500 25px/1.3 var(--serif); text-wrap:balance; }
+  section.on { padding-top:0; }
 
   .proof { display:grid; grid-template-columns:1fr 1fr; gap:28px 24px; margin-top:34px; line-height:1.4; }
   .proof b { display:block; color:var(--gold); font:500 54px/1.05 var(--serif); }
@@ -111,10 +111,9 @@
     .facts b { font-size:36px; }
     .split { grid-template-columns:repeat(2,minmax(0,1fr)); gap:80px; align-items:center; }
     .bleed img { width:100%; margin:0; max-height:720px; object-fit:cover; }
-    .when { grid-template-columns:1fr 1fr; gap:64px; margin-top:52px; }
-    .when p { font-size:19px; }
     .spots { grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:52px 0 0; padding:0; }
     .spots img { aspect-ratio:3/4; }
+    section .next { margin-top:48px; font-size:32px; }
     .proof b { font-size:84px; }
     blockquote { font-size:34px; }
     .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:56px; }
@@ -139,10 +138,10 @@
     <div class="wrap">
       <div class="brand"><img src="/images/paintwise-badge-white.webp" width="88" height="64" alt="">PaintWise</div>
       <div class="label">G-Class PPF in Dubai</div>
-      <h1>Your new G&#8209;Class goes from the dealer straight to the shop, and comes home protected</h1>
+      <h1>A bad PPF job on your G&#8209;Class looks perfect on day one</h1>
     </div>
     <div class="wrap foot">
-      <p>Picked up by a chauffeur, done in 3 days, with a loan car while you wait.</p>
+      <p>Here&#8217;s how yours goes from the dealer to the right shop, and comes home protected.</p>
       <div class="facts">
         <div><b>4.9</b>shop on Google</div>
         <div><b>10 years</b>warranty</div>
@@ -152,36 +151,16 @@
   </section>
 
   <section>
-    <div class="wrap split">
-      <div>
-        <h2>The first stone chip can come on the drive home</h2>
-        <p>A G&#8209;Class meets the road with an upright nose and a flat bonnet. One stone off a truck on Sheikh Zayed Road is enough.</p>
-        <p>You can touch up a chip. You can&#8217;t get the factory paint back. With film on from day one, the film takes the hit.</p>
-      </div>
-      <div class="bleed"><img src="/images/g-class-front-gloss.webp" width="720" height="1070" loading="lazy" alt="Front corner of a G-Class with gloss PPF on the bonnet, wing and bumper"></div>
+    <div class="wrap">
+      <h2>It goes wrong months later, at the edges</h2>
+      <p>First a corner lifts. Then dirt gets under it, and you see it every time you walk up to the car. By then you&#8217;ve paid.</p>
+      <p class="next">Every car has edges. Yours has more than most.</p>
     </div>
   </section>
 
-  <section>
+  <section class="on">
     <div class="wrap">
-      <h2>On collection day, a bad install looks just like a good one</h2>
-      <div class="when">
-        <div>
-          <h3>Day one</h3>
-          <p>The quote looked fine. The photos looked fine. The reviews looked fine. So does the car.</p>
-        </div>
-        <div>
-          <h3>A few months later</h3>
-          <p>An edge starts to lift. Dirt gets under it. By then you&#8217;ve paid, and you&#8217;re the one chasing the shop.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <h2>A G&#8209;Class has more places to get it wrong</h2>
-      <p>Film can lift wherever it ends. On most cars that&#8217;s a few smooth panels. On yours it&#8217;s these.</p>
+      <h2>Look where the film has to end on a G&#8209;Class</h2>
       <div class="spots" tabindex="0" role="group" aria-label="Three places film can fail on a G-Class">
         <div>
           <img src="/images/g-class-film-indicator.webp" width="720" height="960" loading="lazy" alt="Installer working film around the indicator on top of a G-Class wing">
@@ -199,34 +178,63 @@
           <p>Water left under the film here is where trouble starts.</p>
         </div>
       </div>
+      <p class="next">All of this is done by hand. So whose hands do you trust with it?</p>
+    </div>
+  </section>
+
+  <section class="on">
+    <div class="wrap">
+      <h2>The quote won&#8217;t tell you</h2>
+      <p>A careful shop and a careless one send you the same two things: a price, and photos of a shiny car. Those photos were taken on day one.</p>
+      <p class="next">Someone has to go and look at the work up close.</p>
+    </div>
+  </section>
+
+  <section class="on">
+    <div class="wrap split">
+      <div>
+        <h2>That&#8217;s the part PaintWise does for you</h2>
+        <p>PaintWise looks at a shop&#8217;s work in person, then matches the shop to your car. The one picked for your G&#8209;Class has done them before. Every car on this page is its work.</p>
+        <div class="proof">
+          <div><b>4.9</b>on Google</div>
+          <div><b>400+</b>customers, with a Bugatti and race cars among them</div>
+        </div>
+        <blockquote>&#8220;Amazing quality and very good customer service.&#8221;<cite>Tarek, Google review of the shop</cite></blockquote>
+        <p class="next">That settles who does it. What about when?</p>
+      </div>
+      <div class="bleed"><img src="/images/g-class-film-bonnet.webp" width="720" height="720" loading="lazy" alt="Gloved hand smoothing clear film onto a G-Class bonnet"></div>
     </div>
   </section>
 
   <section>
     <div class="wrap split">
       <div>
-        <h2>So the shop is checked before your car goes in</h2>
-        <p>You can&#8217;t judge an install from a quote. PaintWise looks at the shop&#8217;s work in person, then matches the shop to your car.</p>
-        <p>The one for your G&#8209;Class has done G&#8209;Classes before. The cars on this page are its work.</p>
-        <div class="proof">
-          <div><b>4.9</b>on Google</div>
-          <div><b>400+</b>customers, with a Bugatti and race cars among them</div>
-        </div>
-        <blockquote>&#8220;Amazing quality and very good customer service.&#8221;<cite>Tarek, Google review of the shop</cite></blockquote>
+        <h2>The best day is the day you get the car</h2>
+        <p>Every drive before the film goes on is a chance of a chip. One stone off a truck on Sheikh Zayed Road is enough, and you can&#8217;t get the factory paint back. Once the film is on, the film takes the hit.</p>
+        <p class="next">So the shop comes first and your driveway second. Who takes the car there?</p>
       </div>
-      <div class="bleed"><img src="/images/g-class-film-bonnet.webp" width="720" height="720" loading="lazy" alt="Gloved hand smoothing clear film onto a G-Class bonnet"></div>
+      <div class="bleed"><img src="/images/g-class-front-gloss.webp" width="720" height="1070" loading="lazy" alt="Front corner of a G-Class with gloss PPF on the bonnet, wing and bumper"></div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
-      <h2>You send one message. The rest is handled.</h2>
+      <h2>A chauffeur does. You send one message.</h2>
       <ol class="steps">
-        <li><div><h3>Send your delivery date</h3><p>Your own PPF advisor books the shop around it. Already have the car? Pick any day.</p></div></li>
-        <li><div><h3>A chauffeur collects it</h3><p>From the dealer or from home. You get a premium loan car.</p></div></li>
+        <li><div><h3>Send your delivery date</h3><p>Your own PPF advisor books the shop around it.</p></div></li>
+        <li><div><h3>The car gets collected</h3><p>From the dealer or from home. You get a premium loan car.</p></div></li>
         <li><div><h3>3 days in the shop</h3><p>Paint polished, full body film on, interior ceramic coated.</p></div></li>
         <li><div><h3>Checked, then driven home</h3><p>It gets a handover inspection before it comes back to you.</p></div></li>
       </ol>
+      <p class="next">It comes home looking perfect. But so does a bad job, remember?</p>
+    </div>
+  </section>
+
+  <section class="on">
+    <div class="wrap">
+      <h2>So what if an edge lifts next year?</h2>
+      <p>You send one more message. Your advisor stays on the shop until it&#8217;s sorted, so you&#8217;re not the one chasing. The shop&#8217;s warranty runs for 10 years.</p>
+      <p class="next">That&#8217;s why the safest way to get it done right is to let PaintWise pick the shop. Here&#8217;s what it costs.</p>
     </div>
   </section>
 
@@ -258,12 +266,10 @@
 
   <section>
     <div class="wrap qa">
-      <h2>Fair questions</h2>
+      <h2>Before you message</h2>
       <div class="faq">
-        <details><summary>Why not go to a shop directly?</summary><p>You can, and it&#8217;s smart to compare. The hard part is telling a careful shop from a careless one before you pay. Here that check is done for you, and you have someone to message if anything comes up later.</p></details>
-        <details><summary>What if an edge lifts later?</summary><p>Message your advisor. They stay on the shop until it&#8217;s sorted, so you&#8217;re not the one chasing. The warranty itself is with the shop.</p></details>
+        <details><summary>Why not go to a shop directly?</summary><p>You can, and it&#8217;s smart to compare. The hard part is telling a careful shop from a careless one before you pay. Here that check is done for you.</p></details>
         <details><summary>How does PaintWise get paid?</summary><p>The shop pays a fee when you book. You don&#8217;t pay PaintWise anything.</p></details>
-        <details><summary>Which shop is it?</summary><p>A checked partner shop in Dubai. Ask on WhatsApp and you&#8217;ll hear which one, and why it suits your G&#8209;Class.</p></details>
         <details><summary>Why not just ceramic coating?</summary><p>Ceramic makes a car shinier and easier to wash. It&#8217;s too thin to stop a stone. PPF is a thick clear film, so it takes the hit.</p></details>
         <details><summary>Will people see the film?</summary><p>Done well, it&#8217;s hard to spot. You see gloss. The finished cars on this page have it on.</p></details>
         <details><summary>My G&#8209;Class isn&#8217;t brand new. Does this still work?</summary><p>Yes. The paint gets polished before the film goes on. Send a few photos on WhatsApp and you&#8217;ll hear what to expect.</p></details>
@@ -274,8 +280,8 @@
   <section class="close">
     <img src="/images/g-class-finished.webp" width="720" height="1280" loading="lazy" alt="Side of a finished grey G-Class with gloss PPF">
     <div class="wrap">
-      <h2>Get it done right the first time</h2>
-      <p>The safest way is a shop someone has already checked for you. When do you get your G&#8209;Class?</p>
+      <h2>There&#8217;s one thing this page hasn&#8217;t told you</h2>
+      <p>Which shop it is. Send your delivery date and you&#8217;ll get the name, why it suits your G&#8209;Class, and the first day it can take your car.</p>
     </div>
   </section>
 </main>
@@ -290,7 +296,7 @@
 <div class="bar">
   <a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/971586101677?text=Hi%2C%20I%27d%20like%20PPF%20for%20my%20G-Class%20%28Google%29">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.800 2.800 4.400 3.900 1.700.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.4-.300z"/></svg>
-    Book my G-Class on WhatsApp
+    Find my shop on WhatsApp
   </a>
 </div>
 
