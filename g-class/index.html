@@ -45,7 +45,7 @@
   .split { display:grid; grid-template-columns:minmax(0,1fr); gap:34px; }
   .shot { padding:0 0 56px; }
   .shot > img { aspect-ratio:1; object-fit:cover; -webkit-mask-image:linear-gradient(#000 62%,transparent); mask-image:linear-gradient(#000 62%,transparent); }
-  .shot > img.low { object-position:50% 72%; }
+  .shot > img.wide { aspect-ratio:4/3; -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 66%,transparent); mask-image:linear-gradient(transparent,#000 18%,#000 66%,transparent); }
   .shot .wrap { position:relative; margin-top:-44px; }
 
 
@@ -111,7 +111,7 @@
     .facts b { font-size:36px; }
     .split { grid-template-columns:repeat(2,minmax(0,1fr)); gap:80px; align-items:center; }
     .shot { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1120px; margin:0 auto; padding:0 24px 100px; }
-    .shot > img { -webkit-mask-image:none; mask-image:none; }
+    .shot > img, .shot > img.wide { -webkit-mask-image:none; mask-image:none; }
     .shot .wrap { margin:0; padding:0; }
     .shot + .shot > img { order:2; }
     .spots { grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:52px 0 0; padding:0; }
@@ -134,7 +134,7 @@
 
 <main>
   <section class="hero">
-    <img src="/images/g-class-hero.webp" width="720" height="1280" fetchpriority="high" alt="Grey Mercedes G-Class with full body gloss PPF, photographed in the shop">
+    <img src="/images/g-class-hero.webp" width="720" height="1280" fetchpriority="high" alt="Clear PPF being stretched over the front of a grey Mercedes G-Class">
     <div class="wrap">
       <div class="brand"><img src="/images/paintwise-badge-white.webp" width="88" height="64" alt="">PaintWise</div>
       <div class="label">Flawless G-Class PPF in Dubai</div>
@@ -155,9 +155,9 @@
       <h2>Months later, the edges lift</h2>
       <p>A G&#8209;Class has them everywhere.</p>
       <div class="spots" tabindex="0" role="group" aria-label="Where film can lift on a G-Class">
-        <figure><img src="/images/g-class-film-indicator.webp" width="720" height="960" loading="lazy" alt="Film being pressed down around a G-Class indicator"><figcaption>Indicators</figcaption></figure>
-        <figure><img src="/images/g-class-door-hinges.webp" width="720" height="960" loading="lazy" alt="Outside door hinges and trim strip on a G-Class"><figcaption>Door hinges</figcaption></figure>
-        <figure><img src="/images/g-class-film-edge.webp" width="720" height="960" loading="lazy" alt="Water being pushed out from under film along a narrow edge"><figcaption>Window frames</figcaption></figure>
+        <figure><img src="/images/g-class-film-wing.webp" width="720" height="900" loading="lazy" alt="Two gloved hands pulling clear film tight over a G-Class front wing"><figcaption>Front wings</figcaption></figure>
+        <figure><img src="/images/g-class-film-window.webp" width="720" height="900" loading="lazy" alt="Water being pushed out from under film along a window frame"><figcaption>Window frames</figcaption></figure>
+        <figure><img src="/images/g-class-film-roof.webp" width="720" height="900" loading="lazy" alt="Clear film being pulled into the roof edge of a G-Class"><figcaption>Roof edges</figcaption></figure>
       </div>
     </div>
   </section>
@@ -175,7 +175,7 @@
   </section>
 
   <section class="shot">
-    <img class="low" src="/images/g-class-front-gloss.webp" width="720" height="1070" loading="lazy" alt="Front corner of a G-Class with gloss PPF on the bonnet, wing and bumper">
+    <img class="wide" src="/images/g-class-side.webp" width="700" height="530" loading="lazy" alt="Rear side of a grey G-Class, door and wheel arch">
     <div class="wrap">
       <h2>You just send one message</h2>
       <ol class="steps">
@@ -221,7 +221,7 @@
   </section>
 
   <section class="close">
-    <img src="/images/g-class-full-car.webp" width="720" height="870" loading="lazy" alt="Finished dark grey G-Class with gloss PPF, whole car in view">
+    <img src="/images/g-class-full-car.webp" width="720" height="680" loading="lazy" alt="Grey Mercedes G-Class, whole car in view">
     <div class="wrap">
       <h2>One thing left: which shop?</h2>
       <p>Send your delivery date to find out.</p>
@@ -231,7 +231,7 @@
 
 <footer>
   <div class="wrap">
-    <p>PaintWise is independent and not linked to Mercedes&#8209;Benz. Shop logos have been removed from the photos.</p>
+    <p>PaintWise is independent and not linked to Mercedes&#8209;Benz. Photos have been edited and are for illustration.</p>
     <p>© 2026 PaintWise, a brand of Scalewise FZE LLC, Sharjah, UAE. <a href="/#privacy">Privacy</a></p>
   </div>
 </footer>
